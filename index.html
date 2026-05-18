@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Energy Ball</title>
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #050816;
+        font-family: sans-serif;
+      }
+
+      .scene {
+        width: 100%;
+        height: 100vh;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .energy-ball {
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        position: relative;
+        background: radial-gradient(
+          circle at center,
+          #7df9ff 0%,
+          #31d2ff 20%,
+          #0d7bff 40%,
+          #001133 75%,
+          transparent 100%
+        );
+
+        box-shadow:
+          0 0 30px #00e5ff,
+          0 0 80px #008cff,
+          0 0 150px #0051ff;
+
+        animation: pulse 3s infinite ease-in-out;
+        overflow: hidden;
+      }
+
+      .energy-ball::before {
+        content: "";
+        position: absolute;
+        inset: -40px;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 0deg,
+          transparent,
+          #00ffff,
+          transparent,
+          #005eff,
+          transparent
+        );
+
+        animation: spin 4s linear infinite;
+        filter: blur(15px);
+        opacity: 0.8;
+      }
+
+      .energy-ball::after {
+        content: "";
+        position: absolute;
+        inset: 20px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+
+        filter: blur(10px);
+      }
+
+      .line {
+        position: absolute;
+        width: 4px;
+        height: 180%;
+        background: linear-gradient(transparent, #00e1ff, transparent);
+        left: 50%;
+        top: -40%;
+        transform-origin: center;
+        filter: blur(2px);
+        opacity: 0.7;
+      }
+
+      .line1 {
+        transform: rotate(25deg);
+        animation: rotate1 4s linear infinite;
+      }
+
+      .line2 {
+        transform: rotate(-25deg);
+        animation: rotate2 5s linear infinite;
+      }
+
+      .line3 {
+        transform: rotate(90deg);
+        animation: rotate3 6s linear infinite;
+      }
+
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+
+      .particle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #8dfbff;
+        box-shadow: 0 0 15px #00e5ff;
+        animation: float 5s infinite linear;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes rotate1 {
+        0% {
+          transform: rotate(25deg);
+        }
+        100% {
+          transform: rotate(385deg);
+        }
+      }
+
+      @keyframes rotate2 {
+        0% {
+          transform: rotate(-25deg);
+        }
+        100% {
+          transform: rotate(335deg);
+        }
+      }
+
+      @keyframes rotate3 {
+        0% {
+          transform: rotate(90deg);
+        }
+        100% {
+          transform: rotate(450deg);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px) scale(1);
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-500px) scale(0);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .energy-ball {
+          width: 220px;
+          height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="scene">
+      <div class="energy-ball">
+        <div class="line line1"></div>
+        <div class="line line2"></div>
+        <div class="line line3"></div>
+
+        <div class="particles"></div>
+      </div>
+    </section>
+
+    <script>
+      const particles = document.querySelector(".particles");
+
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement("span");
+
+        p.classList.add("particle");
+
+        p.style.left = Math.random() * 100 + "%";
+        p.style.top = Math.random() * 100 + "%";
+
+        p.style.animationDuration = Math.random() * 3 + 2 + "s";
+
+        p.style.animationDelay = Math.random() * 5 + "s";
+
+        particles.appendChild(p);
+      }
+    </script>
+  </body>
+</html>
